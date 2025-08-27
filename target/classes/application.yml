@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: users-service
+          uri: https://httpbin.org/
+          predicates:
+            - Path=/get/**
+          filters:
+            - StripPrefix=1
+
+        - id: orders-service
+          uri: https://www.google.com/
+          predicates:
+            - Path=/orders/**
+          filters:
+            - StripPrefix=1
